@@ -61,6 +61,7 @@ Dutch text is in `index.html`. English text, and every sentence with an amount i
 ## Before the real launch
 - Set `toonVoorstel: false` in `instellingen.js`. This turns off the notice for the members.
 - Remove the line `<meta name="robots" ...>` from `index.html`. Until then, the site asks search engines not to list it. Leave the line in `huisregels.html` and `statuten.html`.
+- Does the site get a new address? Then replace `https://rogertangos.github.io/zuidervloot_web/` in `index.html`, `huisregels.html` and `statuten.html`. The preview in WhatsApp and other apps uses that address. The picture is `assets/deelkaart.jpg`.
 
 ## Put it online
 Upload the whole folder to any host for static files. Keep the folders as they are. After a change, visitors may need to reload the page once.
