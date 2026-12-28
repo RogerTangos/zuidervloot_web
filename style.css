@@ -135,6 +135,22 @@ summary { padding-block: 10px; font-weight: 700; cursor: pointer; }
 
 /* Close to home */
 .dichtbij { background: var(--lucht); padding-top: var(--ruimte); }
+.afstand h3 + p + h3 { margin-top: 28px; }
+.kaart { display: block; width: 100%; height: auto; border: 2px solid var(--inkt); border-radius: 8px; }
+.kaart text { font-family: "Atkinson Hyperlegible", Verdana, sans-serif; font-weight: 700; fill: var(--inkt); }
+.k-grond { fill: #FFEDE7; }
+.k-vlak { fill: var(--vlas); stroke: var(--inkt); stroke-width: 4; stroke-linejoin: round; }
+.k-straat, .k-pad, .k-weg { fill: none; stroke: var(--papier); stroke-linejoin: round; stroke-linecap: round; }
+.k-straat { stroke-width: 8; }
+.k-pad { stroke-width: 3; }
+.k-weg { stroke-width: 22; }
+.k-weg-naam { font-size: 25px; }
+.kaart .k-naam { font-family: "Anybody", "Arial Black", sans-serif; font-stretch: 125%; font-size: 52px; stroke: var(--vlas); stroke-width: 26; paint-order: stroke; stroke-linejoin: round; }
+.k-stok { stroke: var(--inkt); stroke-width: 5; stroke-linecap: round; }
+.k-lijn { stroke: var(--inkt); stroke-width: 3; }
+.k-vlag { fill: var(--wimpel); stroke: var(--inkt); stroke-width: 4; stroke-linejoin: round; }
+.k-voet { fill: var(--inkt); }
+.k-auto { font-size: 32px; stroke: #FFEDE7; stroke-width: 10; paint-order: stroke; stroke-linejoin: round; }
 .straat { position: relative; margin-top: 24px; }
 .straat img { display: block; width: 100%; height: 27vw; max-height: 440px; object-fit: cover; }
 .afstand { display: grid; grid-template-columns: 1fr 1fr; column-gap: 64px; padding-block: 24px 48px; }
@@ -283,7 +299,9 @@ footer .binnen > p { border-top: 2px solid var(--inkt); padding-block: 24px 40px
   .hero-tekst { padding-block: 20px 32px; row-gap: 16px; }
   .straat { margin-top: 16px; }
   .straat img { height: auto; }
-  .afstand { column-gap: 20px; padding-block: 16px 36px; }
+  .afstand { grid-template-columns: 1fr; row-gap: 24px; padding-block: 16px 36px; }
+  .k-weg-naam { font-size: 36px; }
+  .k-auto { font-size: 36px; }
   .afstand h3 { font-size: 1.1875rem; }
   .twee, .drie, .vlak dl { grid-template-columns: 1fr; }
   .twee, .duel { row-gap: 24px; }
