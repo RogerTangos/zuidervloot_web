@@ -1,0 +1,377 @@
+/* Zuidervloot. One light theme on purpose: the page is a daylight picture. */
+@font-face { font-family: "Anybody"; src: url("fonts/anybody-latin.woff2") format("woff2"); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/atkinson-hyperlegible-latin-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/atkinson-hyperlegible-latin-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --lucht: #FFD8CC;
+  --vlas: #7FA3E6;
+  --voor: #3558A8;
+  --inkt: #1C2747;
+  --wimpel: #C8321F;
+  --papier: #FFFFFF;
+  --marge: 32px;
+  --ruimte: 64px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { background: var(--papier); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--inkt);
+  font: 400 1.125rem/1.55 "Atkinson Hyperlegible", Verdana, sans-serif;
+  overflow-wrap: break-word;
+}
+.binnen { width: 100%; max-width: calc(1120px + 2 * var(--marge)); margin-inline: auto; padding-inline: var(--marge); }
+
+h1, h2, h3, .naam, .prijs-jaar, .plannen th {
+  font-family: "Anybody", "Arial Black", sans-serif;
+  font-weight: 700;
+  font-stretch: 125%;
+  line-height: 1.1;
+  margin: 0;
+}
+h1 { font-size: clamp(2rem, 3.6vw, 2.875rem); line-height: 1.08; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font-size: clamp(1.6rem, 3vw, 2.5rem); text-wrap: balance; }
+h3 { font-size: 1.375rem; line-height: 1.2; }
+p, ul, ol, dl { margin: 0; }
+p, li, dd { max-width: 65ch; text-wrap: pretty; }
+p:empty { display: none; }
+ul, ol { padding-left: 1.3em; }
+ul { list-style: square; }
+li + li { margin-top: .4em; }
+li::marker { font-weight: 700; }
+a { color: var(--voor); text-underline-offset: .18em; text-decoration-thickness: 2px; }
+a:hover { text-decoration-thickness: 4px; }
+.hero a, .blauw a, .roze a { color: var(--inkt); }
+:focus-visible { outline: 3px solid var(--inkt); outline-offset: 3px; }
+main:focus { outline: none; }
+.groot { font-size: 1.375rem; line-height: 1.4; }
+.smal { max-width: 34em; }
+
+.skip { position: absolute; left: var(--marge); top: -100px; z-index: 2; background: var(--papier); color: var(--inkt); padding: 10px 16px; }
+.skip:focus { top: 10px; }
+summary { padding-block: 10px; font-weight: 700; cursor: pointer; }
+
+/* Name bar: the top of the sky */
+.balk { background: var(--lucht); }
+.balk .binnen { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; min-height: 76px; }
+.naam { font-size: 1.5rem; }
+.menu { display: flex; gap: 28px; margin-inline: auto 28px; }
+.menu a { display: inline-flex; align-items: center; min-height: 44px; color: var(--inkt); font-weight: 700; }
+.taal { display: flex; gap: 4px; }
+.taal button {
+  min-width: 48px; min-height: 44px; padding: 0 10px;
+  font: 700 1rem/1 "Atkinson Hyperlegible", Verdana, sans-serif;
+  color: var(--inkt); background: transparent; border: 2px solid transparent; border-radius: 4px; cursor: pointer;
+}
+.taal button:hover { border-color: var(--inkt); }
+.taal button[aria-pressed="true"] { background: var(--inkt); color: var(--papier); }
+
+/* Notice for the members */
+.voorstel {
+  width: min(480px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; padding: 0;
+  color: var(--inkt); background: var(--papier); border: 2px solid var(--inkt); border-radius: 8px;
+}
+.voorstel::backdrop { background: rgb(28 39 71 / .6); }
+.voorstel img { display: block; width: 100%; height: 190px; object-fit: contain; padding: 16px 24px 0; background: linear-gradient(var(--lucht) 78%, var(--vlas) 78%); }
+.voorstel-tekst { padding: 24px 28px 28px; }
+.voorstel h2 { font-size: 1.5rem; }
+.voorstel p { margin-top: 12px; }
+.voorstel ul { list-style: none; margin-top: 16px; padding: 0; border-top: 2px solid var(--inkt); }
+.voorstel li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; margin: 0; padding: 12px 0; border-bottom: 2px solid var(--inkt); }
+.voorstel button {
+  width: 100%; min-height: 52px; margin-top: 24px; padding: 0 20px;
+  font: 700 1.125rem/1.2 "Atkinson Hyperlegible", Verdana, sans-serif;
+  color: var(--papier); background: var(--inkt); border: 0; border-radius: 4px; cursor: pointer;
+}
+.voorstel button:hover { text-decoration: underline; }
+@media (max-height: 560px) { .voorstel img { height: 110px; } }
+
+/* Hero: the drawn field runs on under the text */
+.hero h1 span { display: block; }
+
+/* The sky runs on behind the name bar, so no cloud is cut off. */
+.scene { position: relative; background: var(--lucht); clip-path: inset(-76px 0 0 0); }
+/* At least 29.4vw: pennants and wheels stay in view. At most 45vw: both cars stay in view. */
+.scene svg { display: block; width: 100%; height: clamp(29.4vw, 52vh, 45vw); overflow: visible; }
+.scene .smal-scherm { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  [id$="-auto-id3"] { animation: aankomst-id3 .9s cubic-bezier(.2, .7, .2, 1) both; }
+  [id$="-auto-zoe"] { animation: aankomst-zoe .9s cubic-bezier(.2, .7, .2, 1) both; }
+}
+@keyframes aankomst-id3 { from { transform: translateX(-30px); } }
+@keyframes aankomst-zoe { from { transform: translateX(30px); } }
+.hero { background: var(--vlas); }
+.hero-tekst {
+  display: grid; grid-template-columns: 7fr 5fr; column-gap: 64px; row-gap: 28px;
+  grid-template-areas: "kop prijs" "meer prijs"; grid-template-rows: auto 1fr;
+  padding-block: 40px 48px;
+}
+.hero h1 { grid-area: kop; }
+.prijs { grid-area: prijs; display: grid; gap: 12px; align-content: start; }
+.prijs-jaar { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+.prijs-km { font-size: 1.375rem; line-height: 1.4; }
+.hero-meer { grid-area: meer; display: grid; gap: 12px; justify-items: start; align-content: start; }
+.knop {
+  display: inline-flex; align-items: center; min-height: 52px; margin-top: 12px; padding: 10px 24px;
+  background: var(--inkt); border-radius: 4px; font-weight: 700; text-decoration: none;
+}
+.hero .knop { color: var(--papier); }
+.knop:hover { text-decoration: underline; }
+
+/* Sections */
+.vlak { padding-block: var(--ruimte); }
+.vlak h2 { margin-bottom: 20px; }
+.blauw { background: var(--vlas); }
+.roze { background: var(--lucht); }
+.twee { display: grid; grid-template-columns: 1fr 1fr; column-gap: 64px; row-gap: 28px; }
+.twee > div { min-width: 0; }
+.twee h3 { margin-bottom: 12px; }
+
+/* Close to home */
+.dichtbij { background: var(--lucht); padding-top: var(--ruimte); }
+.straat { position: relative; margin-top: 24px; }
+.straat img { display: block; width: 100%; height: 27vw; max-height: 440px; object-fit: cover; }
+.afstand { display: grid; grid-template-columns: 1fr 1fr; column-gap: 64px; padding-block: 24px 48px; }
+.afstand h3 { margin-bottom: 8px; }
+
+/* Calculators */
+.rekenen { display: grid; grid-template-columns: 4fr 8fr; column-gap: 80px; row-gap: 48px; margin-top: 40px; }
+.invoer { display: grid; gap: 24px; align-content: start; }
+.invoer fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.veld label, .invoer legend { display: block; font-weight: 700; line-height: 1.3; padding: 0; margin-bottom: 6px; }
+.veld input[type="number"] {
+  width: 100%; max-width: 200px; height: 52px; padding: 0 14px; border: 2px solid var(--inkt); border-radius: 4px;
+  background: var(--papier); color: var(--inkt); font: 700 1.375rem/1 "Atkinson Hyperlegible", Verdana, sans-serif; font-variant-numeric: tabular-nums;
+}
+.veld input[aria-invalid="true"] { border-width: 4px; padding-inline: 12px; }
+/* Labels and fields line up, also when a label or message takes two lines. */
+.eigen-velden { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+.eigen-velden .veld { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; padding-bottom: 20px; }
+.eigen-velden label { align-self: end; }
+.veld .vink, .keuze label { display: flex; align-items: center; gap: 12px; min-height: 48px; margin: 0; font-weight: 400; cursor: pointer; }
+.vink input, .keuze input { flex: none; width: 26px; height: 26px; margin: 0; accent-color: var(--inkt); }
+.hint { margin-top: 6px; line-height: 1.4; }
+.fout { font-weight: 700; }
+.veld .fout { margin-top: 6px; }
+.oordeel { font-size: 1.375rem; line-height: 1.4; font-weight: 700; }
+#nultip { margin-top: 8px; }
+.staaf-rij { display: flex; align-items: center; gap: 14px; }
+.staaf-balk { flex: none; height: 38px; width: calc((100% - 11rem) * var(--deel)); min-width: 4px; background: var(--papier); border: 2px solid var(--inkt); }
+.ons .staaf-balk { background: var(--vlas); }
+.staaf-bedrag { white-space: nowrap; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.staaf-bedrag b { font-size: 1.5rem; line-height: 1; }
+.noot { display: grid; gap: 12px; margin-top: 24px; font-size: 1rem; }
+
+/* Own car: one stacked bar against one plain bar */
+.eigen { max-width: 860px; margin-top: 32px; }
+.km-regel { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.km-regel label { margin: 0; }
+.km-regel input[type="number"] { width: 120px; }
+.km-regel .fout { flex-basis: 100%; margin: 0; }
+.eigen .oordeel { font-size: 1.75rem; line-height: 1.3; margin-top: 28px; }
+.nultip { margin-top: 8px; }
+.duel { display: grid; gap: 32px; margin: 28px 0 32px; }
+.duel > div:first-child .staaf-balk { background: var(--lucht); }
+.meer fieldset { border: 0; margin: 0 0 12px; padding: 0; }
+.meer legend { font-weight: 700; padding: 0; }
+.meer .eigen-velden { max-width: 420px; }
+.duel h3 { font: 700 1.125rem/1.3 "Atkinson Hyperlegible", Verdana, sans-serif; margin-bottom: 6px; }
+.duel .staaf-balk { height: 56px; }
+.posten { list-style: none; padding: 0; margin: 4px 0 0; display: grid; gap: 6px; max-width: 420px; }
+.posten li { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; line-height: 1.35; }
+.posten b { font-variant-numeric: tabular-nums; }
+.erbij { margin-top: 12px; }
+.noot details p { padding-bottom: 8px; }
+
+/* The fleet */
+.kop { padding-bottom: 32px; }
+.autos { display: grid; grid-template-columns: 1fr 1fr; }
+.auto { position: relative; padding: 24px var(--marge) 0; }
+.auto-id3 { background: var(--vlas); padding-left: max(var(--marge), calc((100vw - 1120px) / 2)); }
+.auto-zoe { background: var(--lucht); padding-right: max(var(--marge), calc((100vw - 1120px) / 2)); }
+.auto figure { margin: 0; aspect-ratio: 2 / 1; }
+.auto figure img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.auto figure.foto img { object-fit: cover; }
+.auto h3 { font-size: clamp(1.5rem, 2.3vw, 1.8rem); }
+.auto-tekst { display: grid; gap: 12px; padding-block: 20px 48px; }
+.samen { padding-block: 24px var(--ruimte); }
+.samen h2 { margin-top: 48px; }
+.drie { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 48px; margin-top: 24px; }
+.drie > div { border-top: 2px solid var(--inkt); padding-top: 16px; }
+.drie h3 { margin-bottom: 8px; }
+
+/* Costs */
+.lijn { padding-top: 0; }
+.plannen { width: 100%; table-layout: fixed; border-collapse: collapse; margin-block: 28px; border-bottom: 2px solid var(--inkt); }
+.plannen th, .plannen td { text-align: left; vertical-align: baseline; padding: 0 32px 0 0; }
+.plannen th + th, .plannen td + td { padding-inline: 32px 0; }
+.plannen th { font-size: clamp(1.375rem, 2.4vw, 1.875rem); padding-bottom: 8px; }
+.plannen tbody tr:first-child td { padding-bottom: 20px; }
+.plannen .bedrag td { border-top: 2px solid var(--inkt); padding-block: 14px; }
+.plannen .bedrag b { font-family: "Anybody", "Arial Black", sans-serif; font-stretch: 125%; font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.1; margin-right: .1em; }
+
+/* Other shared cars */
+.andere { margin-top: 32px; padding-top: 24px; border-top: 2px solid var(--inkt); }
+.andere h3 { margin-bottom: 12px; }
+.andere details { margin-top: 8px; }
+.andere .rekenen { margin-top: 16px; }
+.staven { list-style: none; padding: 0; display: grid; gap: 18px; }
+.staven li { margin: 0; max-width: none; }
+.staaf-naam { display: flex; align-items: center; gap: 10px; line-height: 1.3; margin-bottom: 6px; max-width: none; }
+.ons .staaf-naam { font-weight: 700; }
+
+/* Good to know */
+.vlak dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 64px; margin-top: 36px; }
+.vlak dl > div { padding-block: 14px 18px; border-top: 2px solid var(--inkt); }
+.vlak dt { font-weight: 700; line-height: 1.4; }
+.vlak dd { margin: 0; }
+
+/* Joining */
+.meedoen { display: grid; grid-template-columns: 7fr 5fr; column-gap: 64px; row-gap: 32px; }
+.meedoen ol { font-size: 1.25rem; line-height: 1.45; }
+.meedoen li + li { margin-top: .8em; }
+.jaarbedrag { margin-top: 28px; }
+.meedoen h3 { margin-bottom: 4px; }
+.adres { font-weight: 700; overflow-wrap: anywhere; }
+#contact .adres { display: inline-block; padding-block: 8px; }
+
+/* Participants and footer */
+#deelnemers ol + h3 { margin-top: 32px; margin-bottom: 4px; }
+.stukken { display: flex; flex-wrap: wrap; column-gap: 32px; }
+.stukken a { padding-block: 8px; font-weight: 700; font-size: 1.25rem; }
+.antwoorden details { border-top: 2px solid var(--inkt); }
+.antwoorden details:last-child { border-bottom: 2px solid var(--inkt); }
+.antwoorden p { padding-bottom: 16px; }
+.antwoorden a { white-space: nowrap; }
+footer .binnen > p { border-top: 2px solid var(--inkt); padding-block: 24px 40px; max-width: none; }
+
+@media (max-width: 960px) {
+  :root { --ruimte: 56px; }
+  .menu a:not(.blijft) { display: none; }
+  .scene svg { height: clamp(29.4vw, 40vh, 45vw); }
+  .hero-tekst { grid-template-columns: 1fr; grid-template-areas: "kop" "prijs" "meer"; grid-template-rows: none; }
+  .twee, .afstand, .vlak dl { column-gap: 32px; }
+  .drie { column-gap: 32px; }
+  .plannen th, .plannen td { padding-right: 16px; }
+  .plannen th + th, .plannen td + td { padding-left: 16px; }
+  .rekenen, .meedoen { grid-template-columns: 1fr; }
+  .eigen-velden { max-width: 420px; }
+}
+
+@media (max-width: 560px) {
+  :root { --ruimte: 36px; --marge: 20px; }
+  body { font-size: 1.0625rem; line-height: 1.5; }
+  h1, h2, h3, .naam, .prijs-jaar, .plannen th, .plannen .bedrag b { font-stretch: 100%; }
+  .groot, .prijs-km, .oordeel { font-size: 1.1875rem; }
+  .vlak h2 { margin-bottom: 14px; }
+  .balk .binnen { min-height: 60px; column-gap: 6px; }
+  .naam { font-size: 1.125rem; }
+  .menu { margin-right: 4px; }
+  .menu a { font-size: 1rem; white-space: nowrap; }
+  .taal { gap: 0; }
+  .taal button { min-width: 44px; padding: 0 6px; }
+  .scene { clip-path: inset(-60px 0 0 0); }
+  .scene svg { height: 59vw; }
+  .scene .breed { display: none; }
+  .scene .smal-scherm { display: block; }
+  .hero-tekst { padding-block: 20px 32px; row-gap: 16px; }
+  .straat { margin-top: 16px; }
+  .straat img { height: auto; }
+  .afstand { column-gap: 20px; padding-block: 16px 36px; }
+  .afstand h3 { font-size: 1.1875rem; }
+  .twee, .drie, .vlak dl { grid-template-columns: 1fr; }
+  .twee, .duel { row-gap: 24px; }
+  .rekenen { row-gap: 32px; margin-top: 24px; }
+  .invoer { gap: 16px; }
+  .eigen-velden { max-width: none; }
+  .eigen .oordeel { font-size: 1.375rem; margin-top: 20px; }
+  .veld input[type="number"] { max-width: none; }
+  .staaf-rij { gap: 8px; }
+  .staaf-balk { width: calc((100% - 88px) * var(--deel)); }
+  .duel .staaf-balk { height: 48px; }
+  .staaf-bedrag { font-size: 1rem; }
+  .staaf-bedrag b { display: block; font-size: 1.25rem; }
+  .kop { padding-bottom: 20px; }
+  .autos { grid-template-columns: 1fr; }
+  .auto { padding: 0 var(--marge); }
+  .auto figure { position: relative; margin-inline: calc(-1 * var(--marge)); aspect-ratio: 9 / 4; }
+  .auto-tekst { padding-block: 16px 32px; }
+  .samen h2 { margin-top: 32px; }
+  .drie { row-gap: 20px; }
+  .plannen { margin-block: 24px; }
+  .plannen th, .plannen td { padding-right: 12px; }
+  .plannen th + th, .plannen td + td { padding-left: 12px; }
+  .plannen .bedrag b { display: block; }
+  .vlak dl { margin-top: 28px; }
+  .vlak dl > div { padding-block: 10px 14px; }
+  .meedoen ol { font-size: 1.125rem; }
+}
+
+@media (max-width: 380px) {
+  .menu a { font-size: .9375rem; }
+  .naam { font-size: 1rem; }
+  .taal button { padding: 0 2px; }
+}
+
+@media (max-width: 350px) {
+  .balk .binnen { flex-wrap: wrap; }
+}
+
+/* Statutes and house rules (statuten.html, huisregels.html) */
+.doc .naam a, .doc-nav a { color: var(--inkt); text-decoration: none; }
+.doc-nav { position: relative; z-index: 1; display: flex; gap: 4px; }
+.doc-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border: 2px solid transparent; border-radius: 4px; font-weight: 700; font-size: 1rem; }
+.doc-nav a:hover { border-color: var(--inkt); }
+.doc-nav a[aria-current] { background: var(--inkt); color: var(--papier); }
+.doc-kop { background: var(--lucht); padding-block: 40px 56px; }
+.doc-kop a { color: var(--inkt); }
+.doc-kop p { margin-top: 16px; }
+.doc-inhoud { padding-block: 48px; border-bottom: 2px solid var(--inkt); }
+.doc-inhoud ul { list-style: none; padding: 0; columns: 2; column-gap: 64px; }
+.doc-inhoud li { margin: 0; break-inside: avoid; }
+.doc-inhoud a { display: block; padding-block: 8px; }
+.doc-tekst { max-width: 44rem; padding-bottom: 96px; }
+.doc-tekst h2 { font-size: clamp(1.4rem, 2.4vw, 1.875rem); padding-top: 64px; margin-bottom: 20px; scroll-margin-top: -32px; }
+.doc-tekst h3 { font-size: 1.1875rem; margin-block: 36px 12px; scroll-margin-top: 16px; }
+.doc-tekst p + p, .doc-tekst ul + p, .doc-tekst ol + p, .doc-tekst p + ul, .doc-tekst p + ol { margin-top: 16px; }
+.doc-tekst li + li { margin-top: .7em; }
+.doc-tekst li > ol { margin-top: .7em; }
+.doc-tekst a[href*="#"] { white-space: nowrap; }
+.doc-tekst li:target { background: var(--lucht); box-shadow: 0 0 0 8px var(--lucht); }
+.weggelaten { background: var(--lucht); padding: 1px 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.tabel { overflow-x: auto; margin-block: 24px; }
+.tabel table { width: 100%; border-collapse: collapse; border-bottom: 2px solid var(--inkt); }
+.tabel th, .tabel td { text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-top: 2px solid var(--inkt); overflow-wrap: normal; }
+.tabel tbody th { font-weight: 400; }
+
+@media (max-width: 560px) {
+  .doc-kop { padding-block: 20px 36px; }
+  .doc-nav { gap: 0; margin-right: -10px; }
+  .doc-nav a { padding: 0 8px; }
+  .doc .naam { font-size: 1.25rem; }
+  .doc .balk .binnen { flex-wrap: wrap; }
+  .doc h1 { font-size: 1.625rem; }
+  .doc-inhoud { padding-block: 28px; }
+  .doc-inhoud ul { columns: 1; }
+  .doc-tekst { padding-bottom: 56px; }
+  .doc-tekst h2 { padding-top: 48px; }
+}
+
+@media print {
+  .doc { font-size: 10.5pt; line-height: 1.4; }
+  .doc .balk, .doc .skip, .doc-inhoud, .doc footer { display: none; }
+  .doc .binnen { max-width: none; padding: 0; }
+  .doc-kop { background: none; padding: 0; }
+  .doc-tekst { max-width: none; padding: 0; }
+  .doc-tekst h2 { padding-top: 18pt; }
+  .doc h1, .doc h2, .doc h3 { break-after: avoid; }
+  .doc li, .doc tr { break-inside: avoid; }
+  .doc a { color: inherit; text-decoration: none; }
+  .weggelaten { background: none; padding: 0; font-style: italic; }
+}
