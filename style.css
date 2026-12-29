@@ -74,23 +74,31 @@ summary { padding-block: 10px; font-weight: 700; cursor: pointer; }
 
 /* Notice for the members */
 .voorstel {
-  width: min(480px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; padding: 0;
+  width: min(580px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; padding: 0;
   color: var(--inkt); background: var(--papier); border: 2px solid var(--inkt); border-radius: 8px;
 }
 .voorstel::backdrop { background: rgb(28 39 71 / .6); }
-.voorstel img { display: block; width: 100%; height: 190px; object-fit: contain; padding: 16px 24px 0; background: linear-gradient(var(--lucht) 78%, var(--vlas) 78%); }
-.voorstel-tekst { padding: 24px 28px 28px; }
+.voorstel img { display: block; width: 100%; height: 130px; object-fit: contain; padding: 16px 24px 0; background: linear-gradient(var(--lucht) 78%, var(--vlas) 78%); }
+.voorstel-tekst { padding: 20px 28px 0; }
 .voorstel h2 { font-size: 1.5rem; }
 .voorstel p { margin-top: 12px; }
-.voorstel ul { list-style: none; margin-top: 16px; padding: 0; border-top: 2px solid var(--inkt); }
-.voorstel li { display: flex; flex-direction: column; margin: 0; padding: 12px 0; border-bottom: 2px solid var(--inkt); }
+.voorstel h2:focus { outline: none; }
+.voorstel h3 { margin-top: 20px; font-size: 1.125rem; }
+.voorstel .redenen { margin-top: 8px; padding-left: 1.2em; }
+.voorstel .redenen li { margin-top: 8px; }
+.voorstel .adressen { list-style: none; margin-top: 12px; padding: 0 0 16px; border-top: 2px solid var(--inkt); }
+.voorstel .adressen li { display: flex; flex-direction: column; margin: 0; padding: 8px 0; border-bottom: 2px solid var(--inkt); }
+.voorstel form { position: sticky; bottom: 0; margin-top: 12px; padding: 12px 0 20px; background: var(--papier); }
+/* Fades the text above the button, so you can see that there is more to scroll to */
+.voorstel form::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 28px; background: linear-gradient(rgb(255 255 255 / 0), var(--papier)); pointer-events: none; }
 .voorstel button {
-  width: 100%; min-height: 52px; margin-top: 24px; padding: 0 20px;
+  width: 100%; min-height: 52px; padding: 0 20px;
   font: 700 1.125rem/1.2 "Atkinson Hyperlegible", Verdana, sans-serif;
   color: var(--papier); background: var(--inkt); border: 0; border-radius: 4px; cursor: pointer;
 }
 .voorstel button:hover { text-decoration: underline; }
-@media (max-height: 560px) { .voorstel img { height: 110px; } }
+@media (min-width: 640px) { .voorstel .adressen li { flex-direction: row; justify-content: space-between; } }
+@media (max-width: 639px), (max-height: 740px) { .voorstel img { display: none; } }
 
 /* Hero: the drawn field runs on under the text */
 .hero h1 span { display: block; }
