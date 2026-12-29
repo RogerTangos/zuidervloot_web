@@ -20,7 +20,7 @@
     tip: "Rijd je meer dan ongeveer {omslagKm} kilometer per maand? Dan is vast goedkoper. Je kunt wisselen op 1 april en 1 november.",
     tweede: "Wil er nog iemand op jouw adres rijden? Bij vast is de maandbijdrage van die persoon {tweedeMaand} in plaats van {vastMaand}. Daar komen de {jaarTotaal} per jaar en de gereden kilometers bij.",
     dSchade: "Veroorzaak je schade? Dan betaal je de eerste {schadeEerste}: de eigen bijdrage. Is een ongeluk jouw schuld? Dan kan het bestuur je het hele eigen risico laten betalen. Dat is nu {eigenRisico}. Bij opzet, bewuste roekeloosheid, alcohol, drugs of rijden zonder geldig rijbewijs betaal je alles wat de verzekering niet betaalt of terugvraagt.",
-    contactMail: "Mail naar Marian: {email}. Marian woont ook in de buurt. Misschien kom je elkaar op straat weleens tegen.",
+    contactMail: "Mail naar Albert: {email}. Albert woont ook in de buurt. Misschien kom je elkaar op straat weleens tegen.",
     contactLeeg: "Ken je iemand die met deze auto's rijdt? Vraag het dan aan die persoon. We hebben nog geen openbaar mailadres.",
     prijs3: "Stroom is inbegrepen. Prijzen van {prijsDatum}.",
     dStop: "De opzegtermijn is {opzegTermijn}, vanaf de eerste dag van de volgende maand.",
@@ -226,7 +226,7 @@
     meedoenH: "Joining",
     vol: "There is no room right now. You are welcome to read how it works.",
     contactH: "Ask us",
-    contactMail: "Email Marian: {email}. Marian lives in the neighbourhood too, so you may well meet in the street.",
+    contactMail: "Email Albert: {email}. Albert lives in the neighbourhood too, so you may well meet in the street.",
     contactLeeg: "Do you know someone who drives these cars? Ask them. We do not have a public email address yet.",
     voet: "Zuidervloot shares cars in Zuiderveld, Nijmegen. We do not make a profit. This site uses no cookies and does not track you."
   };

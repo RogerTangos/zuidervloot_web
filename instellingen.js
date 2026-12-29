@@ -56,7 +56,7 @@ const INSTELLINGEN = {
 
   // Openbaar mailadres. Leeg ("") betekent: er staat geen adres op de site.
   // Public email address. Empty ("") means: the site shows no address.
-  email: "marian@zuidervloot.nl",
+  email: "albert@zuidervloot.eu",
 
   // Foto's, bijvoorbeeld "assets/foto-id3.jpg". Leeg: de tekening blijft staan.
   // Photos, for example "assets/foto-id3.jpg". Empty: the drawing stays.
